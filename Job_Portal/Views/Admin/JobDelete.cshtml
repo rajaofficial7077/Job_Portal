@@ -1,0 +1,131 @@
+﻿@model Job_Portal.Models.JobDetail
+
+@{
+    ViewBag.Title = "JobDelete";
+}
+
+    <h3 class="text-center">Are you sure you want to delete this?</h3>
+    <div>
+        <hr />
+        <div class="d-flex justify-content-center">
+            <dl class="dl-horizontal justify-content-center">
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Logo)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Logo)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Title)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Title)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_CompanyName)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_CompanyName)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Type)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Type)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Location)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Location)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Salary)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Salary)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Experience)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Experience)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_StartDate)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_StartDate)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_EndDate)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_EndDate)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Contact)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Contact)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Discription)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Discription)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.J_Created)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.J_Created)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.Admin.A_Name)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.Admin.A_Name)
+                </dd>
+
+            </dl>
+        </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-actions no-color d-flex justify-content-center">
+                    <input type="submit" value="Delete" class="btn btn-danger w-50 " /> |
+
+
+                </div>
+
+            }
+
+    </div>

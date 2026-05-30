@@ -1,0 +1,136 @@
+﻿@model Job_Portal.Models.Admin
+@Html.Raw(TempData["msg"])
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .gradient-custom {
+            background-image: url('../../content/raja/admin/we-are-hiring-digital-collage.jpg');
+            background-size: cover;
+        }
+.card-registration .select-input.form-control[readonly]:not([disabled]) {
+font-size: 1rem;
+line-height: 2.15;
+padding-left: .75em;
+padding-right: .75em;
+}
+.card-registration .select-arrow {
+top: 13px;
+}
+input{
+}
+        .card-body {
+            backdrop-filter: blur(10px);
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    @using (Html.BeginForm("Admin_Register", "Admin", FormMethod.Post)) { 
+        <section class=" gradient-custom" style="height:700px;">
+            <div class="container py-5 h-75">
+                <div class="h-25">
+                    <div class="row justify-content-center align-items-center h-100">
+                        <div class="col-12 col-lg-9 col-xl-7 bg-transparent">
+                            <div class="card shadow-2-strong card-registration bg-transparent" style="border-radius: 15px;">
+                                <div class="card-body p-4 p-md-5 bg-transparent" style="background-color:transparent;backdrop-filter:blur(10px);border-radius:20px;">
+                                    <h3 class="mb-4 pb-2 pb-md-0 mb-md-5" style="margin-left:150px;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;backdrop-filter:blur(10%)">Registration Form</h3>
+                                    <form>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">
+
+                                                <div data-mdb-input-init class="form-outline">
+                                                    <label class="form-label" for="firstName">Full Name</label>
+                                                    @Html.EditorFor(model => model.A_Name, new { htmlAttributes = new { @class = "form-control", PlaceHolder = "Enter A Name", } })
+                                                    @Html.ValidationMessageFor(model => model.A_Name, "", new { @class = "text-danger" })
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6 mb-4 m-0">
+
+                                                <div data-mdb-input-init class="form-outline">
+                                                    <label class="form-label" for="lastName">Contact No</label>
+                                                    @Html.EditorFor(model => model.A_Contact, new { htmlAttributes = new { @class = "form-control", PlaceHolder = "Enter A Contact No " } })
+                                                    @Html.ValidationMessageFor(model => model.A_Contact, "", new { @class = "text-danger" })
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">
+
+                                                <div data-mdb-input-init class="form-outline">
+                                                    <label class="form-label" for="firstName">Email</label>
+                                                    @Html.EditorFor(model => model.A_Mail, new { htmlAttributes = new { @class = "form-control", PlaceHolder = "Enter A Name", } })
+                                                    @Html.ValidationMessageFor(model => model.A_Mail, "", new { @class = "text-danger" })
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6 mb-4 m-0">
+
+                                                <div data-mdb-input-init class="form-outline">
+                                                    <label class="form-label" for="lastName">Gender</label>
+                                                    @Html.DropDownListFor(model => model.A_Gender,
+                                                        new List<SelectListItem> {
+                                                             new SelectListItem { Text = "Male", Value = "Male" },
+                                                             new SelectListItem { Text = "Female", Value = "Female" },
+                                                             new SelectListItem { Text = "Other", Value = "Othher" }
+                                                     },
+                                                        "Select Gender", // Placeholder option
+                                                        new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.A_Gender, "", new { @class = "text-danger" })
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4 pb-2">
+
+                                                <div data-mdb-input-init class="form-outline">
+                                                    <label class="form-label" for="emailAddress">Username</label>
+                                                    @Html.EditorFor(model => model.A_Username, new { htmlAttributes = new { @class = "form-control", PlaceHolder = "Enter A UserName" } })
+                                                    @Html.ValidationMessageFor(model => model.A_Username, "", new { @class = "text-danger" })
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6 mb-4 pb-2">
+
+                                                <div data-mdb-input-init class="form-outline">
+                                                    <label class="form-label" for="phoneNumber">Password</label>
+                                                    @Html.EditorFor(model => model.A_Password, new { htmlAttributes = new { @class = "form-control", PlaceHolder = "Enter A Password", Type = "password" } })
+                                                    @Html.ValidationMessageFor(model => model.A_Password, "", new { @class = "text-danger" })
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label select-label">Aadress Proof</label>
+                                                @Html.TextBoxFor(model => model.A_Proof, new { @class = "form-control", placeholder = "Choose File", type = "file" })
+                                                @Html.ValidationMessageFor(model => model.A_Proof, "", new { @class = "text-danger" })
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-4 pt-2">
+                                            <input data-mdb-ripple-init class="btn btn-primary btn-lg w-100" type="submit" value="Submit" />
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+</body>
+</html>

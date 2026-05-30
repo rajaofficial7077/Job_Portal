@@ -1,0 +1,174 @@
+﻿@model IEnumerable<Job_Portal.Models.JobDetail>
+
+<style>
+    * {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    p {
+        font-weight: 500;
+        font-size: large;
+        margin-bottom: 0.2rem;
+        margin-left: 3rem;
+    }
+
+    img, h2, .Discription {
+        margin-left: 3rem;
+    }
+
+    .Cnt {
+        background-color: rgba(255,255,255,0.13);
+        top: 50%;
+        left: 50%;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255,255,255,0.1);
+        box-shadow: 0 0 40px rgba(8,7,16,0.6);
+    }
+
+    .center-div {
+        display: grid;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+<div class=" justify-content-center align-content-center " style="justify-items:center;">
+    @if (Model != null)
+    {
+        foreach (var i in Model)
+        {
+
+            <div class="col-md-2 col-lg-10 bg-white p-4 m-lg-4 Cnt">
+                <div class="d-flex"><img src="@Url.Content(i.J_Logo)" alt="Job Logo" width="60" />&nbsp;&nbsp;&nbsp;&nbsp; <h3>@i.J_Title</h3></div>
+                <div style="border-bottom: 2px solid black; width: 100%;"></div>
+
+                <div>
+                    <div class="d-flex" style=""><p>Company Name&nbsp;:&nbsp;</p>&nbsp;@i.J_CompanyName</div>
+                    <div class="d-flex" style=""><p>Job Type&nbsp;:&nbsp;</p>@i.J_Type</div>
+                    <div class="d-flex" style=""><p>Job Location&nbsp;:&nbsp;</p> @i.J_Location</div>
+                    <div class="d-flex" style=""><p>Salary&nbsp;:&nbsp;</p> @i.J_Salary</div>
+                    <div class="d-flex" style=""><p>Experience&nbsp;:&nbsp;</p> @i.J_Experience</div>
+                    <div class="d-flex" style=""><p>Start Date&nbsp;:&nbsp;</p> @i.J_StartDate</div>
+                    <div class="d-flex" style=""><p>End Date&nbsp;:&nbsp;</p> @i.J_EndDate</div>
+                    <div class="d-flex" style=""><p>Contact&nbsp;:&nbsp;</p>@i.J_Contact</div>
+                    <div class="Discription" style=""><p style="margin-left:-0rem;">Description:</p> @i.J_Discription</div>
+                    <div class="text-center">
+
+@*                        @using (Html.BeginForm("Apply_Job", "User", FormMethod.Get))
+                        {
+                            @Html.Hidden("J_Id", i.J_Id)
+                            <button type="submit" class="btn btn-primary btn-block mb-4 h-100 w-50 rounded-5">
+                                Apply
+                            </button>
+                        }*@
+                        @Html.ActionLink("Apply","Apply_Job","User",new {Jid= i.J_Id },new {@class="btn btn-primary"})
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+
+
+
+
+@* <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Logo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_CompanyName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Type)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Location)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Salary)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Experience)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_StartDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_EndDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Contact)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Discription)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.J_Created)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Admin.A_Name)
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Logo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_CompanyName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Type)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Location)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Salary)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Experience)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_StartDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_EndDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Contact)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Discription)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.J_Created)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Admin.A_Name)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.J_Id }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.J_Id }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.J_Id })
+                </td>
+            </tr>
+        }
+
+    </table>*@

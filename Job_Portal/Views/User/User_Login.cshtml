@@ -1,0 +1,101 @@
+﻿@model Job_Portal.Models.UserRegister
+@Html.Raw(TempData["UserLoginmsg"])@Html.Raw(TempData["msg"])
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+        ul {
+            margin-bottom: 0rem;
+            padding-right: 0rem;
+        }
+        label{
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+        .row{
+            height:550px;
+        }
+    </style>
+</head>
+<body>
+    @using (Html.BeginForm())
+    {
+        <div class="h-75 " width="700">
+            <section class="" style="background-color: #9A616D;height:800px;">
+                <div class="container h-100">
+                    <div class="row d-flex justify-content-center align-items-center h-75 p-1">
+                        <div class="col col-xl-10">
+                            <div class="card" style="border-radius: 1rem;height:fit-content;">
+                                    <div class="row g-0" style="">
+                                        <div class="col-md-6 col-lg-5 d-none d-md-block d-flex align-content-center" style="justify-content:center;">
+                                            <img src="~/Content/Raja/User/Image Login.png" height="400" style="border-radius:1rem 0 0 1rem;" />
+                                        </div>
+                                        <div class="col-md-6 col-lg-7 d-flex align-items-center">
+                                            <div class="card-body p-4 p-lg-5 text-black">
+
+                                                <form>
+
+                                                    <div class="d-flex align-items-center align-content-center mb-3 pb-1" style="width:100px">
+                                                        <i class="fas fa-cubes fa-2x me-3" style="color: #ff6219;"></i>
+                                                        <div class="text-center">
+                                                            <span class="h1 fw-bold mb-0" style="margin-left:140px">Login</span>
+                                                        </div>
+                                                    </div>
+                                                    <br />
+
+
+                                                    <div data-mdb-input-init class="form-outline mb-4">
+                                                        <label class="form-label" for="form2Example17">Email address</label>
+                                                        @Html.EditorFor(model => model.U_Mail, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Your Email" } })
+                                                        @Html.ValidationMessageFor(model => model.U_Mail, "", new { @class = "text-danger" })
+
+                                                    </div>
+
+                                                    <div data-mdb-input-init class="form-outline mb-4">
+                                                        <label class="form-label" for="form2Example27">Password</label>
+                                                        @Html.EditorFor(model => model.U_Password, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter your Password", type = "password" } })
+                                                        @Html.ValidationMessageFor(model => model.U_Password, "", new { @class = "text-danger" })
+
+                                                    </div>
+                                                    <br />
+                                                    <br />
+
+                                                    <div class="pt-1 mb-4">
+                                                        <button data-mdb-button-init data-mdb-ripple-init class="btn btn-dark btn-lg btn-block w-100" type="submit" style="font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif">Login</button>
+                                                    </div>
+
+
+                                                    <p class="mb-5 pb-lg-2" style="color: #393f81;">
+                                                        Don't have an account?
+                                                        @Html.ActionLink("Register", "User_Register", "User")
+                                                    </p>
+                                                </form>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    }
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Job_Portal.Models.Apply_Job>
+
+<h2>All Accepted Candidates</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Candidate Name</th>
+            <th>Email</th>
+            <th>Job Title</th>
+            <th>Status</th>
+            <th>Date Applied</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var app in Model)
+        {
+            <tr>
+                <td>@(app.UserRegister != null ? app.UserRegister.U_Name : app.A_Name)</td>
+                <td>@app.A_Email</td>
+                <td>@(app.JobDetail != null ? app.JobDetail.J_Title : "N/A")</td>
+                <td>@app.A_Status</td>
+                <td>@(app.A_Create?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+            </tr>
+        }
+    </tbody>
+</table>

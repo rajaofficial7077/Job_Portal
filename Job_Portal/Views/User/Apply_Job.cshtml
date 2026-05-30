@@ -1,0 +1,386 @@
+﻿@model Job_Portal.Models.Apply_Job
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+        }
+        body{
+            background-color:antiquewhite;
+
+        }
+        textarea{
+            height:80px;
+            width:100%;
+        }
+        #A_Check {
+            height: 20px;
+            width: 20px;
+            margin-right:30px;
+        }
+    </style>
+</head>
+<body>
+    @using (Html.BeginForm("Apply_Job", "User", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        <section class="" style="background-color:antiquewhite;">
+            <div class="container">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-xl-9">
+
+                        <h1 class="text-black mb-4 text-center">Apply for a job</h1>
+
+                        <div class="card" style="border-radius: 15px;">
+                            <div class="card-body">
+
+                                <div class="row align-items-center pt-4 pb-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Full name</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Name, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.A_Name, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0"> Gender</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Gender, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.A_Gender, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">DOB</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Dob, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                                        @Html.ValidationMessageFor(model => model.A_Dob, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Email address</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Email, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.A_Email, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Phone No</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Phone, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Phone No" } })
+                                        @Html.ValidationMessageFor(model => model.A_Phone, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <hr class="mx-n3">
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Country</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.DropDownListFor(model => model.A_Country,
+                                        new List<SelectListItem> {
+                                        new SelectListItem { Text = "India", Value = "India" },
+                                        new SelectListItem { Text = "China", Value = "China" },
+                                        new SelectListItem { Text = "Uk", Value = "Uk" }
+                                        },
+                                        "--Select Country--", // Placeholder option
+                                        new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.A_Country, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">State</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @* @Html.DropDownList("A_State", ViewBag.StateList as List<SelectListItem>, "--Select State--", new { @class = "form-control" })*@
+                                        @Html.DropDownListFor(model => model.A_State,
+                                        new List<SelectListItem>
+                                        {
+                                            new SelectListItem { Text = "Andhra Pradesh", Value = "Andhra Pradesh" },
+                                            new SelectListItem { Text = "Arunachal Pradesh", Value = "Arunachal Pradesh" },
+                                            new SelectListItem { Text = "Assam", Value = "Assam" },
+                                            new SelectListItem { Text = "Bihar", Value = "Bihar" },
+                                            new SelectListItem { Text = "Chhattisgarh", Value = "Chhattisgarh" },
+                                            new SelectListItem { Text = "Goa", Value = "Goa" },
+                                            new SelectListItem { Text = "Gujarat", Value = "Gujarat" },
+                                            new SelectListItem { Text = "Haryana", Value = "Haryana" },
+                                            new SelectListItem { Text = "Himachal Pradesh", Value = "Himachal Pradesh" },
+                                            new SelectListItem { Text = "Jharkhand", Value = "Jharkhand" },
+                                            new SelectListItem { Text = "Karnataka", Value = "Karnataka" },
+                                            new SelectListItem { Text = "Kerala", Value = "Kerala" },
+                                            new SelectListItem { Text = "Madhya Pradesh", Value = "Madhya Pradesh" },
+                                            new SelectListItem { Text = "Maharashtra", Value = "Maharashtra" },
+                                            new SelectListItem { Text = "Manipur", Value = "Manipur" },
+                                            new SelectListItem { Text = "Meghalaya", Value = "Meghalaya" },
+                                            new SelectListItem { Text = "Mizoram", Value = "Mizoram" },
+                                            new SelectListItem { Text = "Nagaland", Value = "Nagaland" },
+                                            new SelectListItem { Text = "Odisha", Value = "Odisha" },
+                                            new SelectListItem { Text = "Punjab", Value = "Punjab" },
+                                            new SelectListItem { Text = "Rajasthan", Value = "Rajasthan" },
+                                            new SelectListItem { Text = "Sikkim", Value = "Sikkim" },
+                                            new SelectListItem { Text = "Tamil Nadu", Value = "Tamil Nadu" },
+                                            new SelectListItem { Text = "Telangana", Value = "Telangana" },
+                                            new SelectListItem { Text = "Tripura", Value = "Tripura" },
+                                            new SelectListItem { Text = "Uttar Pradesh", Value = "Uttar Pradesh" },
+                                            new SelectListItem { Text = "Uttarakhand", Value = "Uttarakhand" },
+                                            new SelectListItem { Text = "West Bengal", Value = "West Bengal" }
+                                        },
+                                        "--Select State--", // Placeholder option
+                                        new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.A_State, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">District</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Dist, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Your District" } })
+                                        @Html.ValidationMessageFor(model => model.A_Dist, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Aadress</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.TextAreaFor(model => model.A_Aadress, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Your Aadress" } })
+                                        @Html.ValidationMessageFor(model => model.A_Aadress, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <hr class="mx-n3">
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Qualification</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.DropDownListFor(model => model.A_Qualification,
+                                        new List<SelectListItem> {
+                                        new SelectListItem { Text = "10th", Value = "10th" },
+                                        new SelectListItem { Text = "+2", Value = "+2" },
+                                        new SelectListItem { Text = "+3", Value = "+3" },
+                                        new SelectListItem { Text = "Diploma", Value = "Diploma" },
+                                        new SelectListItem { Text = "B.Tech", Value = "B.Tech" }
+                                        },
+                                         "--Select Qualification--", // Placeholder option
+                                         new { @class = "form-control" })
+
+                                        @*                @Html.DropDownListFor(model => model.A_Qualification,
+                ViewBag.QualificationList as List<SelectListItem>,
+                "--Select Qualification--",
+                new { @class = "form-control" })*@
+                                        @Html.ValidationMessageFor(model => model.A_Qualification, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">College/University</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_CollegeUniversity, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter College or University Name No" } })
+                                        @Html.ValidationMessageFor(model => model.A_CollegeUniversity, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Year Of Passing</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Passing, new { htmlAttributes = new { @class = "form-control", Type = "year", @placeholder = "Enter Year Of Passing" } })
+                                        @Html.ValidationMessageFor(model => model.A_Passing, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Total Mark</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.TextBoxFor(model => model.A_TotalMark, new { @class = "form-control", @Value = "600", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(model => model.A_TotalMark, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Obtain Mark</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_ObtainMark, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Obtain Mark" } })
+                                        @Html.ValidationMessageFor(model => model.A_ObtainMark, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Mark Sheet</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_MarkSheet, new { htmlAttributes = new { @class = "form-control", type = "file" } })
+                                        @Html.ValidationMessageFor(model => model.A_MarkSheet, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <hr class="mx-n3">
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Technical Skill</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.TextAreaFor(model => model.A_TechnicalSkill, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Your Technical Skill Detail" } })
+                                        @Html.ValidationMessageFor(model => model.A_TechnicalSkill, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Work Experience</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+                                        @Html.EditorFor(model => model.A_WorkExperience, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Year Work Experience" } })
+                                        @Html.ValidationMessageFor(model => model.A_WorkExperience, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Profile Photo</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_ProfilePhoto, new { htmlAttributes = new { @class = "form-control", Type = "file" } })
+                                        @Html.ValidationMessageFor(model => model.A_ProfilePhoto, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Upload CV</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.A_Resume, new { htmlAttributes = new { @class = "form-control", type = "file" } })
+                                        @Html.ValidationMessageFor(model => model.A_Resume, "", new { @class = "text-danger" })
+                                        <div class="small text-muted mt-2">
+                                            Upload your CV/Resume or any other relevant file. Max file
+                                            size 50 MB
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <hr class="mx-n3">
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0"></h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5 d-f">
+                                        @Html.CheckBoxFor(model => model.A_Check, new { htmlAttributes = new { @class = "form-control" } }) Please check the confirmation box before submitting.
+                                        @Html.ValidationMessageFor(model => model.A_Check, "", new { @class = "text-danger" })
+
+
+                                    </div>
+                                </div>
+                            <div class="px-5 py-4">
+                                
+                                <form action="/" method="post">
+                                    @Html.HiddenFor(n=>n.J_Id)
+                                    <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg w-100">Send application</button>
+                                </form>
+                            </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    }
+</body>
+</html>

@@ -1,0 +1,159 @@
+﻿@model IEnumerable<Job_Portal.Models.Apply_Job>
+
+@{
+    ViewBag.Title = "Application_History";
+}
+
+<h2>Application_History</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Gender)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Dob)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Phone)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Country)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_State)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Dist)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Aadress)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Qualification)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_CollegeUniversity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Passing)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_TotalMark)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_ObtainMark)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_MarkSheet)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_TechnicalSkill)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_WorkExperience)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_ProfilePhoto)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Resume)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Create)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.A_Check)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UserRegister.U_Name)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Gender)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Dob)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Phone)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Country)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_State)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Dist)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Aadress)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Qualification)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_CollegeUniversity)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Passing)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_TotalMark)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_ObtainMark)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_MarkSheet)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_TechnicalSkill)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_WorkExperience)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_ProfilePhoto)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Resume)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Create)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.A_Check)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UserRegister.U_Name)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.A_Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.A_Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.A_Id })
+        </td>
+    </tr>
+}
+
+</table>

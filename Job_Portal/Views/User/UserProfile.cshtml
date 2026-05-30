@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Job_Portal.Models.UserRegister>
+
+
+
+<style>
+    * {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    p {
+        font-weight: 500;
+        font-size: large;
+        margin-bottom: 0.2rem;
+        margin-left: 3rem;
+    }
+
+    img, h2, .Discription {
+        margin-left: 3rem;
+    }
+
+    .Cnt {
+        background-color: rgba(255,255,255,0.13);
+        top: 50%;
+        left: 50%;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255,255,255,0.1);
+        box-shadow: 0 0 40px rgba(8,7,16,0.6);
+    }
+
+    .center-div {
+        display: grid;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+<div class="d-flex justify-content-center">
+
+    @if (Model != null)
+    {
+        foreach (var i in Model)
+        {
+
+            
+            
+            <div class="col-md-2 col-lg-10 bg-white p-4 m-lg-4 Cnt w-50">
+                <h2 class="text-center">@Session["UserName"]</h2>
+                <div style="border-bottom: 2px solid black; width: 100%;"></div>
+                <div>
+                    <div class="d-flex" style=""><p>Company Name&nbsp;:&nbsp;</p>&nbsp;@i.U_Name</div>
+                    <div class="d-flex" style=""><p>Job Type&nbsp;:&nbsp;</p>@i.U_Mobile</div>
+                    <div class="d-flex" style=""><p>Job Location&nbsp;:&nbsp;</p> @i.U_Mail</div>
+                    <div class="d-flex" style=""><p>Salary&nbsp;:&nbsp;</p> @i.U_Gender</div>
+                    <div class="text-center">
+
+                        @using (Html.BeginForm("UserUpdate", "User", FormMethod.Get))
+                        {
+                            <button type="submit" class="btn btn-primary btn-block mb-4 h-100 w-50 rounded-5">
+                                Update Profile
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        }
+    }
+</div>

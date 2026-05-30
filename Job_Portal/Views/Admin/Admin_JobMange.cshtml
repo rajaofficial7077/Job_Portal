@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Job_Portal.Models.JobDetail>
+
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<style>
+    .small-table td {
+        font-size: 12px;
+        padding: 0.5rem;
+    }
+    .edit,.delete,.details{
+        width:80px;
+        margin:20px;
+        font-size:large;
+    }
+</style>
+<body>
+    <div class="h-100 w-100" style="height:400px;width:500px;">
+        <div style="width:100%;">
+            <table class="table table-sm small-table h-100 w-25">
+                <tr style="font-size:small;">
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Logo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Title)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_CompanyName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Type)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Location)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Salary)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Experience)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_StartDate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_EndDate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Contact)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Discription)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.J_Created)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Admin.A_Name)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Logo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Title)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_CompanyName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Type)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Location)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Salary)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Experience)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_StartDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_EndDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Contact)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Discription)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.J_Created)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Admin.A_Name)
+                        </td>
+                        <td class="justify-content-evenly">
+                            <a href="@Url.Action("JobEdit", new { id = item.J_Id })" class="btn btn-primary btn-sm edit">Edit</a>
+                            <a href="@Url.Action("Details", new { id = item.J_Id })" class="btn btn-info btn-sm details">Details</a>
+                            <a href="@Url.Action("JobDelete", new { id = item.J_Id })" class="btn btn-danger btn-sm delete">Delete</a>
+
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+    </div>
+</body>

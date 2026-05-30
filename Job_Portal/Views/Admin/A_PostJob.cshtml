@@ -1,0 +1,207 @@
+﻿@model Job_Portal.Models.JobDetail
+
+
+@Html.Raw(TempData["msg"])
+
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+            textarea {
+                width: 100%;
+            }
+
+            section {
+                height: 1100px;
+            }
+        </style>
+    </head>
+    <body>
+        @using (Html.BeginForm("A_PostJob", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="container h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-xl-9">
+                        <h1 class="text-white mb-4">Add Job</h1>
+                        <div class="card" style="border-radius: 15px;">
+                            <div class="card-body">
+                                <div class="row align-items-center pt-4 pb-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Logo</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+                                        <input type="file" name="File" />
+@*
+                                        @Html.TextBoxFor(model => model.J_Logo, new { type = "file", htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_Logo, "", new { @class = "text-danger" })
+*@
+                                    </div>
+                                </div>
+
+                                <hr class="mx-n3">
+
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Job Title</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_Title, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_Title, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Company Name</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_CompanyName, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_CompanyName, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Type of</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.DropDownListFor(model => model.J_Type,
+        new List<SelectListItem> {
+         new SelectListItem { Text = "Full Time", Value = "Full Time" },
+         new SelectListItem { Text = "Part Time", Value = "Part Time" },
+         new SelectListItem { Text = "Internship", Value = "Internship" },
+         new SelectListItem { Text = "Freelance", Value = "Freelance" },
+         new SelectListItem { Text = "Temporary", Value = "Temporary" }
+        },
+        "Select Type", // Placeholder option
+        new { @class = "form-control" }
+        )
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Location</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_Location, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_Location, "", new { @class = "text-danger" })
+
+                                    </div>
+
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Salary</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_Salary, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_Salary, "", new { @class = "text-danger" })
+
+                                    </div>
+
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Experience</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_Experience, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_Experience, "", new { @class = "text-danger" })
+
+                                    </div>
+
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Start Date</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_StartDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                                        @Html.ValidationMessageFor(model => model.J_StartDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">End Date</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_EndDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                                        @Html.ValidationMessageFor(model => model.J_EndDate, "", new { @class = "text-danger" })
+
+                                    </div>
+
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Contact</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.EditorFor(model => model.J_Contact, new { type = "date", htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.J_Contact, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="row align-items-center py-3">
+                                    <div class="col-md-3 ps-5">
+
+                                        <h6 class="mb-0">Discription</h6>
+
+                                    </div>
+                                    <div class="col-md-9 pe-5">
+
+                                        @Html.TextAreaFor(model => model.J_Discription, new { htmlAttributes = new { @class = "form-control w-100" } })
+                                        @Html.ValidationMessageFor(model => model.J_Discription, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+
+                                <div class="px-5 py-4">
+                                    <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg w-100">Submit</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </body>
+</html>
+
+
+<div>
+    @Html.ActionLink("Back to List", "Home","Home")
+</div>

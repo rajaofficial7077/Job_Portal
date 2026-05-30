@@ -1,0 +1,298 @@
+﻿@model IEnumerable<Job_Portal.Models.JobDetail>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" />
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <style>
+        /*//image csss*/
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+            background-size: cover;
+        }
+
+        .slider {
+            display: flex;
+            width: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            width: 100%;
+            flex: 0 0 100%;
+        }
+
+            .slide img {
+                width: 100%;
+                height: 100%;
+            }
+        /* Navigation buttons */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+            .prev:hover, .next:hover {
+                background: rgba(0, 0, 0, 0.8);
+            }
+        /* //nav css*/
+        .Navdiv {
+            margin-right: 110px;
+        }
+
+        .Logo {
+            margin-left: 20px;
+        }
+        /*Serach Bar css*/
+        .search-container {
+            width: 800px;
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 20px;
+            padding: 5px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+            .search-container input {
+                border: none;
+                outline: none;
+                padding: 10px;
+                width: 670px;
+                font-size: 16px;
+            }
+
+            /* 🔹 Search Button */
+            .search-container button {
+                background: #ff5733;
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 0px;
+                cursor: pointer;
+                margin-left: 5px;
+                font-size: 16px;
+                position: absolute;
+                right: 20px;
+            }
+
+                .search-container button:hover {
+                    background: #e0482f;
+                }
+
+
+
+        /*image overlap css*/
+        .content-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px 40px;
+            border-radius: 10px;
+        }
+
+            .content-overlay h1 {
+                font-size: 36px;
+                margin-bottom: 10px;
+            }
+
+            .content-overlay p {
+                font-size: 18px;
+            }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+        }
+
+        .container {
+            max-width: -540px;
+        }
+
+        .Search {
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: none;
+        }
+
+        h1 {
+            color: white;
+            padding: 20px;
+            position: absolute;
+            z-index: 100;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 100px;
+        }
+
+        .slide {
+            filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1 class="" style="text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);">Find your Dream Job</h1>
+    </div>
+    <div class="align-text-m justify-content-center align-items-center">
+        @using (Html.BeginForm("Home", "Home", FormMethod.Get))
+        {
+            <div class="Search">
+                <div class="search-container rounded-0">
+                    <input id="Search" name="Search" placeholder="Search Job...." />
+                    <button type="submit" value="search" style="border-radius:10px;">FIND JOB</button>
+                </div>
+            </div>
+        }
+        <table class="table" style="position:absolute;z-index:100;top:75%;left:18.4%;width:800px;">
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+
+                    <tr>
+                        <th>Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Type</th>
+                        <th>Salary</th>
+                        <th>Action</th>
+                    </tr>
+                    foreach (var job in Model)
+                    {
+                        <tr>
+                            <td>@job.J_Title</td>
+                            <td>@job.J_CompanyName</td>
+                            <td>@job.J_Location</td>
+                            <td>@job.J_Type</td>
+                            <td>@job.J_Salary</td>
+                            <td>
+                                @Html.ActionLink("More", "SearchJobDetails", new { id = job.J_Id })
+                            </td>
+                        </tr>
+                    }
+                }
+                else if (Model!=null && !Model.Any())
+                {
+                    <tr>
+                        <td colspan="1">No jobs found.</td>
+                    </tr>
+                }
+                else
+                {
+                }
+
+
+
+
+                @* @if (Model == null)
+            {
+                <tr>
+                    <td colspan="1">Start by searching for jobs.</td>
+                </tr>
+            }
+            else if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="1">No jobs found.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var job in Model)
+                {
+        <tr>
+            <td><a href="/Home/View_Post/@job.J_Id"style="text-decoration:none;color:black;">@job.J_Title</a></td>
+        </tr>
+                }
+            }*@
+
+            </tbody>
+        </table>
+
+
+        <div class="slider-container Image">
+            <div class="slider Slide">
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image1.jpg" class="" />
+                </div>
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image2.jpg" />
+                </div>
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image3.jpg" />
+                </div>
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image4.jpg" />
+                </div>
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image5.jpg" />
+                </div>
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image6.jpg" />
+                </div>
+                <div class="slide">
+                    <img src="~/Content/Raja/ImageScroll/image7.jpg" />
+                </div>
+
+            </div>
+            <button class="prev" onclick="prevSlide()">&#10094;</button>
+            <button class="next" onclick="nextSlide()">&#10095;</button>
+        </div>
+        <script>
+            let index = 0;
+            const slides = document.querySelectorAll(".slide");
+            const slider = document.querySelector(".slider");
+            const totalSlides = slides.length;
+
+            function showSlide(i) {
+                if (i >= totalSlides) { index = 0; }
+                else if (i < 0) { index = totalSlides - 1; }
+                else { index = i; }
+                slider.style.transform = `translateX(-${index * 100}%)`;
+            }
+
+            function nextSlide() { showSlide(index + 1); }
+            function prevSlide() { showSlide(index - 1); }
+
+            // Auto slide every 3 seconds
+            setInterval(() => { nextSlide(); }, 3000);
+        </script>
+    </div>
+</body>
+</html>

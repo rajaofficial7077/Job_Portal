@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Job_Portal.Models.JobGroup>
+
+<h2>Jobs Grouped by Type</h2>
+
+@foreach (var group in Model)
+{
+    <h3>@group.JobType</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company Name</th>
+                <th>Location</th>
+                <th>Salary</th>
+                <th>Experience</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var job in group.Jobs)
+            {
+                <tr>
+                    <td>@job.J_Title</td>
+                    <td>@job.J_CompanyName</td>
+                    <td>@job.J_Location</td>
+                    <td>@job.J_Salary</td>
+                    <td>@job.J_Experience</td>
+                    <td>
+                        <a href="@Url.Action("JobEdit", new { id = job.J_Id })" class="btn btn-primary btn-sm">Edit</a>
+                        <a href="@Url.Action("Details", new { id = job.J_Id })" class="btn btn-info btn-sm">Details</a>
+                        <a href="@Url.Action("JobDelete", new { id = job.J_Id })" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

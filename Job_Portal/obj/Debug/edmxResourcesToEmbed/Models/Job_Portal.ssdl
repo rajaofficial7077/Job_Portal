@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Job_PortalModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Admin">
+    <Key>
+      <PropertyRef Name="A_id" />
+    </Key>
+    <Property Name="A_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="A_Name" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="A_Contact" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="A_Mail" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="A_Gender" Type="varchar" MaxLength="50" />
+    <Property Name="A_Username" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="A_Password" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="A_Proof" Type="varchar(max)" Nullable="false" />
+    <Property Name="A_Created" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Apply_Job">
+    <Key>
+      <PropertyRef Name="A_Id" />
+    </Key>
+    <Property Name="A_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="U_id" Type="int" />
+    <Property Name="A_Name" Type="varchar" MaxLength="100" />
+    <Property Name="A_Gender" Type="varchar" MaxLength="50" />
+    <Property Name="A_Dob" Type="date" />
+    <Property Name="A_Email" Type="varchar" MaxLength="100" />
+    <Property Name="A_Phone" Type="bigint" />
+    <Property Name="A_Country" Type="varchar" MaxLength="50" />
+    <Property Name="A_State" Type="varchar" MaxLength="50" />
+    <Property Name="A_Dist" Type="varchar" MaxLength="100" />
+    <Property Name="A_Aadress" Type="varchar(max)" />
+    <Property Name="A_Qualification" Type="varchar" MaxLength="50" />
+    <Property Name="A_CollegeUniversity" Type="varchar" MaxLength="100" />
+    <Property Name="A_Passing" Type="char" MaxLength="4" />
+    <Property Name="A_TotalMark" Type="int" />
+    <Property Name="A_ObtainMark" Type="int" />
+    <Property Name="A_MarkSheet" Type="varchar(max)" />
+    <Property Name="A_TechnicalSkill" Type="varchar(max)" />
+    <Property Name="A_WorkExperience" Type="varchar(max)" />
+    <Property Name="A_ProfilePhoto" Type="varchar(max)" />
+    <Property Name="A_Resume" Type="varchar(max)" />
+    <Property Name="A_Create" Type="datetime" />
+    <Property Name="A_Check" Type="bit" Nullable="false" />
+    <Property Name="A_Status" Type="varchar" MaxLength="50" />
+    <Property Name="J_Id" Type="int" />
+  </EntityType>
+  <EntityType Name="Contact_Us">
+    <Key>
+      <PropertyRef Name="C_Id" />
+    </Key>
+    <Property Name="C_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="C_Name" Type="varchar" MaxLength="100" />
+    <Property Name="C_Email" Type="varchar" MaxLength="100" />
+    <Property Name="C_Contact" Type="bigint" />
+    <Property Name="C_Aadress" Type="varchar(max)" />
+    <Property Name="C_Message" Type="varchar(max)" />
+    <Property Name="C_Create" Type="datetime" />
+  </EntityType>
+  <EntityType Name="InterviewSchedule">
+    <Key>
+      <PropertyRef Name="i_Id" />
+    </Key>
+    <Property Name="i_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="J_Id" Type="int" />
+    <Property Name="U_id" Type="int" />
+    <Property Name="i_Date" Type="datetime" />
+    <Property Name="i_Mode" Type="varchar" MaxLength="100" />
+    <Property Name="i_Address" Type="varchar(max)" />
+  </EntityType>
+  <EntityType Name="JobDetails">
+    <Key>
+      <PropertyRef Name="J_Id" />
+    </Key>
+    <Property Name="J_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="A_id" Type="int" />
+    <Property Name="J_Logo" Type="varchar(max)" />
+    <Property Name="J_Title" Type="varchar(max)" Nullable="false" />
+    <Property Name="J_CompanyName" Type="varchar(max)" Nullable="false" />
+    <Property Name="J_Type" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="J_Location" Type="varchar(max)" Nullable="false" />
+    <Property Name="J_Salary" Type="varchar(max)" Nullable="false" />
+    <Property Name="J_Experience" Type="varchar" MaxLength="100" />
+    <Property Name="J_StartDate" Type="date" Nullable="false" />
+    <Property Name="J_EndDate" Type="date" Nullable="false" />
+    <Property Name="J_Contact" Type="varchar(max)" />
+    <Property Name="J_Discription" Type="varchar(max)" />
+    <Property Name="J_Created" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UserRegister">
+    <Key>
+      <PropertyRef Name="U_id" />
+    </Key>
+    <Property Name="U_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="U_Name" Type="varchar" MaxLength="50" />
+    <Property Name="U_Mobile" Type="varchar" MaxLength="100" />
+    <Property Name="U_Mail" Type="varchar" MaxLength="50" />
+    <Property Name="U_Gender" Type="varchar" MaxLength="50" />
+    <Property Name="U_Password" Type="varchar" MaxLength="100" />
+    <Property Name="U_AddressProof" Type="varchar(max)" />
+    <Property Name="U_Created" Type="datetime" />
+  </EntityType>
+  <Association Name="FK__Apply_Job__U_id__03F0984C">
+    <End Role="UserRegister" Type="Self.UserRegister" Multiplicity="0..1" />
+    <End Role="Apply_Job" Type="Self.Apply_Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UserRegister">
+        <PropertyRef Name="U_id" />
+      </Principal>
+      <Dependent Role="Apply_Job">
+        <PropertyRef Name="U_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__InterviewS__J_Id__160F4887">
+    <End Role="JobDetails" Type="Self.JobDetails" Multiplicity="0..1" />
+    <End Role="InterviewSchedule" Type="Self.InterviewSchedule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobDetails">
+        <PropertyRef Name="J_Id" />
+      </Principal>
+      <Dependent Role="InterviewSchedule">
+        <PropertyRef Name="J_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__InterviewS__U_id__17036CC0">
+    <End Role="UserRegister" Type="Self.UserRegister" Multiplicity="0..1" />
+    <End Role="InterviewSchedule" Type="Self.InterviewSchedule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UserRegister">
+        <PropertyRef Name="U_id" />
+      </Principal>
+      <Dependent Role="InterviewSchedule">
+        <PropertyRef Name="U_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__JobDetails__A_id__3B75D760">
+    <End Role="Admin" Type="Self.Admin" Multiplicity="0..1" />
+    <End Role="JobDetails" Type="Self.JobDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Admin">
+        <PropertyRef Name="A_id" />
+      </Principal>
+      <Dependent Role="JobDetails">
+        <PropertyRef Name="A_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Apply_Job_JobDetails">
+    <End Role="JobDetails" Type="Self.JobDetails" Multiplicity="0..1" />
+    <End Role="Apply_Job" Type="Self.Apply_Job" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobDetails">
+        <PropertyRef Name="J_Id" />
+      </Principal>
+      <Dependent Role="Apply_Job">
+        <PropertyRef Name="J_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Job_PortalModelStoreContainer">
+    <EntitySet Name="Admin" EntityType="Self.Admin" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Apply_Job" EntityType="Self.Apply_Job" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Contact_Us" EntityType="Self.Contact_Us" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="InterviewSchedule" EntityType="Self.InterviewSchedule" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="JobDetails" EntityType="Self.JobDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserRegister" EntityType="Self.UserRegister" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Apply_Job__U_id__03F0984C" Association="Self.FK__Apply_Job__U_id__03F0984C">
+      <End Role="UserRegister" EntitySet="UserRegister" />
+      <End Role="Apply_Job" EntitySet="Apply_Job" />
+    </AssociationSet>
+    <AssociationSet Name="FK__InterviewS__J_Id__160F4887" Association="Self.FK__InterviewS__J_Id__160F4887">
+      <End Role="JobDetails" EntitySet="JobDetails" />
+      <End Role="InterviewSchedule" EntitySet="InterviewSchedule" />
+    </AssociationSet>
+    <AssociationSet Name="FK__InterviewS__U_id__17036CC0" Association="Self.FK__InterviewS__U_id__17036CC0">
+      <End Role="UserRegister" EntitySet="UserRegister" />
+      <End Role="InterviewSchedule" EntitySet="InterviewSchedule" />
+    </AssociationSet>
+    <AssociationSet Name="FK__JobDetails__A_id__3B75D760" Association="Self.FK__JobDetails__A_id__3B75D760">
+      <End Role="Admin" EntitySet="Admin" />
+      <End Role="JobDetails" EntitySet="JobDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Apply_Job_JobDetails" Association="Self.FK_Apply_Job_JobDetails">
+      <End Role="JobDetails" EntitySet="JobDetails" />
+      <End Role="Apply_Job" EntitySet="Apply_Job" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Job_Portal.Models.Admin>
+
+@{
+    ViewBag.Title = "AdminProfile";
+}
+
+<div class="d-flex justify-content-center">
+    @if (Model != null)
+    {
+        foreach (var i in Model)
+        {
+
+
+            <div class="col-md-2 col-lg-10 bg-white p-4 m-lg-4 Cnt w-50">
+                <h2 class="text-center">@Session["AdminName"]</h2>
+                <div style="border-bottom: 2px solid black; width: 100%;"></div>
+
+                <div>
+                    <div class="d-flex" style=""><p>Company Name&nbsp;:&nbsp;</p>&nbsp;@i.A_Name</div>
+                    <div class="d-flex" style=""><p>Job Type&nbsp;:&nbsp;</p>@i.A_Contact</div>
+                    <div class="d-flex" style=""><p>Job Location&nbsp;:&nbsp;</p> @i.A_Mail</div>
+                    <div class="d-flex" style=""><p>Gender&nbsp;:&nbsp;</p> @i.A_Gender</div>
+                    <div class="d-flex" style=""><p>UserName&nbsp;:&nbsp;</p> @i.A_Username</div>
+                    <div class="text-center">
+
+                        @using (Html.BeginForm("AdminUpdate", "Admin", FormMethod.Get))
+                        {
+                            <button type="submit" class="btn btn-primary btn-block mb-4 h-100 w-50 rounded-5">
+                                Update Profile
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        }
+    }
+</div>

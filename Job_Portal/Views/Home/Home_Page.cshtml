@@ -1,0 +1,110 @@
+﻿@Html.Raw(TempData["UserLoginmsg"])
+@Html.Raw(TempData["Adminmsg"])
+@Html.Raw(TempData["ChangePwd"])
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .Body {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            
+            background-image: url('../../raja/view-desk-items-frame-with-copy-space.jpg');
+            background-size:cover;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .Container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            width: 80vw;
+            background-color: transparent;
+            border-radius: 10px;
+            backdrop-filter:blur(10px);
+        }
+
+        .Content {
+            height: 350px;
+            width: 350px;
+            background-color:#e2d787;
+            justify-items: center;
+            align-items: center;
+            align-content: center;
+        }
+
+        .Container1, .Container2 {
+            padding: 50px;
+        }
+        button{
+            background-color:#d62727;
+        }
+    </style>
+</head>
+<body>
+    <div class="Body">
+        <div class="Container">
+            <div class="Container1">
+                <div class="Content  d-flex justify-content-center">
+                    @using (Html.BeginForm("View_Post", "Home", FormMethod.Get))
+                    {
+                        <h3 class="text-center">Find Your Dream Job</h3>
+                        <p class="text-center">Explore thousend of job listing and apply instantly</p>
+                        <ul>
+                            <li>✔ Advanced Search Filters</li>
+                            <li>✔ Save Jobs For Later</li>
+                            <li>✔ Apply With One Click</li>
+                        </ul>
+                        <div class="w-100 d-flex justify-content-center">
+                            <button type="submit" class="w-50 btn btn-primary">Find job</button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="Container2">
+                <div class="Content  d-flex justify-content-center">
+                    @using (Html.BeginForm("A_PostJob", "Admin", FormMethod.Get))
+                    {
+
+                        <h3 class="text-center">Hire Top Talent</h3>
+                        <p class="text-center">Post job openings and find the right candidates quickly.</p>
+                        <ul>
+                            <li>✔ Instant Job Posting</li>
+                            <li>✔ Track Applications</li>
+                            <li>✔ Filter by Skill or Experience</li>
+                        </ul>
+                        <div class="w-100 d-flex justify-content-center">
+                            @if (Session["Admin"] != null)
+                            {
+                                <button type="submit" class="btn btn-primary w-50">
+                                    Post job
+                                </button>
+                            }
+                            else
+                            {
+                                <button onclick="location.href='@Url.Action("Admin_login", "Admin")'" type="button" class="btn btn-primary w-50">
+                                    Post job
+                                </button>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

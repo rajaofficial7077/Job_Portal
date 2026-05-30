@@ -1,0 +1,18 @@
+﻿@model Job_Portal.Models.JobDetail
+
+<h2>Job Details</h2>
+<table class="table">
+    <tr><th>Title</th><td>@Model.J_Title</td></tr>
+    <tr><th>Company</th><td>@Model.J_CompanyName</td></tr>
+    <tr><th>Type</th><td>@Model.J_Type</td></tr>
+    <tr><th>Location</th><td>@Model.J_Location</td></tr>
+    <tr><th>Salary</th><td>@Model.J_Salary</td></tr>
+    <tr><th>Experience</th><td>@Model.J_Experience</td></tr>
+    <tr><th>Start Date</th><td>@Model.J_StartDate.ToShortDateString()</td></tr>
+    <tr><th>End Date</th><td>@Model.J_EndDate.ToShortDateString()</td></tr>
+    <tr><th>Contact</th><td>@Model.J_Contact</td></tr>
+    <tr><th>Description</th><td>@Model.J_Discription</td></tr>
+</table>
+<a href="@Url.Action("Home", "Home")" class="btn btn-secondary">Back to Search</a>
+
+@Html.ActionLink("Apply", "User_Login", "User", null, new { @class = "btn btn-primary" })

@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Job Portal</title>
+    @Styles.Render("~/Content/css")
+    <link rel="icon" type="image/png" href="~/Content/Raja/JobIcon.png">
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        * {
+              
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            height: initial;
+            width: initial;
+        }
+
+        .Navdiv {
+            color:white;
+            height: 70px;
+            width: 100vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color:#154458;
+        }
+
+        li, a {
+            list-style: none;
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px;
+        }
+
+        .Navbar a:hover {
+            border-radius: 5px;
+            background-color: #ddd;
+            color: black;
+        }
+
+        .Navdiv a {
+            color: white;
+            font-size: large;
+            font-family: Arial;
+            font-weight: bold;
+        }
+
+        .Dropdown {
+            width: 120px;
+            border-radius: 5px;
+            display: none;
+            margin: 0px;
+            padding: 0px;
+            background-color: rgba(255,255,255,0.13);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 40px rgba(8,7,16,0.6);
+        }
+
+        ul li:hover .Dropdown {
+            display: block;
+            position: absolute;
+            padding: 0px;
+            margin-left: -27px;
+            z-index: 1000;
+        }
+
+        .Dropdown ul li {
+            display: block;
+        }
+
+        .Dropdown {
+            margin: 0px;
+            padding: 0px;
+            margin-top: 13px;
+            margin-block-end: 20px;
+            background-color: #154458;
+        }
+
+            .Dropdown ul {
+                justify-items: center;
+                margin: 0px;
+                padding: 0px;
+            }
+    </style>
+</head>
+<body>
+    <nav class="Navbar" style="overflow:hidden;">
+        <div class="Navdiv text-center">
+            <div class="Logo d-flex text-center justify-content-center align-items-center ">
+                <img src="~/Content/Raja/job-portal.png" height="60" class="m-lg-3" /><h3 class="m-lg-1" style="font-family:'Eras ITC'; font-weight:450;">Job Portal</h3>
+            </div>
+            <ul class="" style="margin-right:30px;margin-bottom:0rem;">
+                <li>@Html.ActionLink("Home", "Home", "Home", new { area = "" }, new { @class = "" })</li>
+                <li>@Html.ActionLink("Contact", "Contact_Us", "Home", new { area = "" }, new { @class = "" })</li>
+                <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "" })</li>
+                @if (Session["Admin"] == null && Session["User"] == null)
+                {
+                    <li style="">
+                        @Html.ActionLink("Login", "Home", "Home", new { area = "" }, new { @class = "" })
+                        <div class="Dropdown">
+                            <ul>
+                                <li>@Html.ActionLink("User", "User_Login", "User", new { area = "" }, new { @class = "" })</li>
+                                <li>@Html.ActionLink("Admin", "Admin_login", "Admin", new { area = "" }, new { @class = "" })</li>
+
+                            </ul>
+                        </div>
+                    </li>
+                }
+                else
+                {
+                    @* For Admin *@
+                    if (Session["AdminName"] != null)
+                    {
+                        var name = Session["AdminName"].ToString();
+                        <li>
+                            <div style="height:40px;width:70px;">
+                                <a class="rounded-5" style="background-color:black;color:white;">
+                                    @name.Substring(0, Math.Min(2, name.Length)).ToUpper()
+                                </a>
+                            </div>
+                            <div class="Dropdown">
+                                <ul>
+                                    <li>@Html.ActionLink("Profile", "AdminProfile", "Admin", new { area = "" }, new { @class = "" })</li>
+                                    <li>@Html.ActionLink("DashBoard", "Admin_Home", "Admin", new { area = "" }, new { @class = "" })</li>
+                                    <li>@Html.ActionLink("Change Password", "Change_Password", "Admin", new { area = "" }, new { @class = "" })</li>
+                                    <li>@Html.ActionLink("Logout", "Logout", "Home", new { area = "" }, new { @class = "" })</li>
+                                </ul>
+                            </div>
+                        </li>
+                    }
+
+                    @* For User *@
+                    if (Session["UserName"] != null)
+                    {
+                        var name = Session["UserName"].ToString();
+                        <li>
+                            <div style="height:40px;width:70px;">
+                                <a class="rounded-5" style="background-color:black;color:white;">
+                                    @name.Substring(0, Math.Min(2, name.Length)).ToUpper()
+                                </a>
+                            </div>
+                            <div class="Dropdown">
+                                <ul>
+                                    <li>@Html.ActionLink("Profile", "UserProfile", "User", new { area = "" }, new { @class = "" })</li>
+                                    <li>@Html.ActionLink("Change Password", "Change_Password", "User", new { area = "" }, new { @class = "" })</li>
+                                    <li>@Html.ActionLink("Application History", "Application_History", "User", new { area = "" }, new { @class = "" })</li>
+                                    <li>@Html.ActionLink("Logout", "Logout", "Home", new { area = "" }, new { @class = "" })</li>
+                                </ul>
+                            </div>
+                        </li>
+                    }
+
+
+                }
+            </ul>
+        </div>
+    </nav>
+    <div class="h-100 w-100" style="margin:0px;">
+        @RenderBody()
+        <hr />
+        <div class="">
+            <footer class="text-center text-lg-start text-dark"
+                    style="background-color: #ECEFF1">
+                <section class="d-flex justify-content-between p-4 text-white"
+                         style="background-color: #21D192">
+                    <div class="me-5">
+                        <span>Get connected with us on social networks:</span>
+                    </div>
+                    <div>
+                        <a href="" class="text-white me-4">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="" class="text-white me-4">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="" class="text-white me-4">
+                            <i class="fab fa-google"></i>
+                        </a>
+                        <a href="" class="text-white me-4">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="" class="text-white me-4">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="" class="text-white me-4">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </section>
+                <section class="">
+                    <div class="container text-center text-md-start mt-5">
+                        <div class="row mt-3">
+                            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                                <h6 class="text-uppercase fw-bold">Job Portal</h6>
+                                <hr class="mb-4 mt-0 d-inline-block mx-auto text-center"
+                                    style="width: 60px; background-color: #7c4dff; height: 2px" />
+                                <p>
+                                    Your trusted platform for job seekers and employers. We connect talent with opportunity to create career success stories every day.
+                                </p>
+                            </div>
+                            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                                <h6 class="text-uppercase fw-bold">Products</h6>
+                                <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                                    style="width: 60px; background-color: #7c4dff; height: 2px" />
+                                <p>
+                                    <a href="#!" class="text-dark">MDBootstrap</a>
+                                </p>
+                                <p>
+                                    <a href="#!" class="text-dark">MDWordPress</a>
+                                </p>
+                                <p>
+                                    <a href="#!" class="text-dark">BrandFlow</a>
+                                </p>
+                                <p>
+                                    <a href="#!" class="text-dark">Bootstrap Angular</a>
+                                </p>
+                            </div>
+                            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                                <h6 class="text-uppercase fw-bold">Useful links</h6>
+                                <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                                    style="width: 60px; background-color: #7c4dff; height: 2px" />
+                                <p>
+                                    <a href="#!" class="text-dark">Your Account</a>
+                                </p>
+                                <p>
+                                    <a href="#!" class="text-dark">Become an Affiliate</a>
+                                </p>
+                                <p>
+                                    <a href="#!" class="text-dark">Shipping Rates</a>
+                                </p>
+                                <p>
+                                    <a href="#!" class="text-dark">Help</a>
+                                </p>
+                            </div>
+                            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                                <h6 class="text-uppercase fw-bold">Contact</h6>
+                                <hr class="mb-4 mt-0 d-inline-block mx-auto"
+                                    style="width: 60px; background-color: #7c4dff; height: 2px" />
+                                <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p>
+                                <p><i class="fas fa-envelope mr-3"></i> info@example.com</p>
+                                <p><i class="fas fa-phone mr-3"></i> + 01 234 567 88</p>
+                                <p><i class="fas fa-print mr-3"></i> + 01 234 567 89</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="text-center p-3"
+                     style="background-color: rgba(0, 0, 0, 0.2)">
+                    <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        /*        document.body.addEventListener("contextmenu", (e) => {
+                    e.preventDefault();
+                });*/
+
+    </script>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+@Html.Raw(TempData["msg"])

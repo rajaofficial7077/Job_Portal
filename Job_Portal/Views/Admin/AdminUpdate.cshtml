@@ -1,0 +1,56 @@
+﻿@model Job_Portal.Models.Admin
+
+@{
+    ViewBag.Title = "Update Admin Profile";
+}
+
+<h2>Update Admin Profile</h2>
+
+@using (Html.BeginForm("AdminUpdate", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(m => m.A_id)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.A_Name)
+        @Html.TextBoxFor(m => m.A_Name, new { @class = "form-control", placeholder = "Enter Name" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.A_Contact)
+        @Html.TextBoxFor(m => m.A_Contact, new { @class = "form-control", placeholder = "Enter Contact" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.A_Mail)
+        @Html.TextBoxFor(m => m.A_Mail, new { @class = "form-control", placeholder = "Enter Email" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.A_Gender)
+        @Html.DropDownListFor(m => m.A_Gender, new SelectList(new[] { "Male", "Female", "Other" }, Model.A_Gender), "Select Gender", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.A_Username)
+        @Html.TextBoxFor(m => m.A_Username, new { @class = "form-control", placeholder = "Enter Username" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Address Proof (Upload new if you want to change)")
+        <input type="file" name="File" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.A_Proof))
+        {
+            <div>
+                <label>Current Proof:</label>
+                <a href="@Url.Content(Model.A_Proof)" target="_blank">View</a>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+}
+
+@if (TempData["msg"] != null)
+{
+    @Html.Raw(TempData["msg"])
+}

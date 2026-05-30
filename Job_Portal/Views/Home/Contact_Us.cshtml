@@ -1,0 +1,107 @@
+﻿@model Job_Portal.Models.Contact_Us
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <style>
+        a {
+            text-decoration: none;
+        }
+        input{
+            margin-top:20px;
+        }
+        label{
+            margin-top:20px;
+        }
+        textarea{
+            width:28.2vw;
+            height:80px;
+            margin-top:20px;
+            margin-bottom:20px;
+            
+        }
+        a:hover{
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+    @using (Html.BeginForm())
+    {
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="well well-sm h-100 w-100 mt-4 rounded-2">
+                        <form class="form-horizontal" action="" method="post">
+                            <fieldset>
+                                <legend class="text-center" style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;font-weight:400;font-size:xx-large;">Contact us</legend>
+
+                                <!-- Name input-->
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="name">Full Name</label>
+                                    <div class="col-md-9">
+                                        @Html.EditorFor(model => model.C_Name, new { htmlAttributes = new { @class = "form-control",placeholder="Enter Your Name" } })
+                                        @Html.ValidationMessageFor(model => model.C_Name, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="name">Email</label>
+                                    <div class="col-md-9">
+                                        @Html.EditorFor(model => model.C_Email, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Your Email" } })
+                                        @Html.ValidationMessageFor(model => model.C_Email, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="name">Contact</label>
+                                    <div class="col-md-9">
+                                        @Html.EditorFor(model => model.C_Contact, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Your Contact" } })
+                                        @Html.ValidationMessageFor(model => model.C_Contact, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <!-- Email input-->
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="email">Aadress</label>
+                                    <div class="col-md-9">
+                                        @Html.EditorFor(model => model.C_Aadress, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Your Aadress" } })
+                                        @Html.ValidationMessageFor(model => model.C_Aadress, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <!-- Message body -->
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="message">Your message</label>
+                                    <div class="col-md-9">
+                                        @Html.TextAreaFor(model => model.C_Message, new { @class = "form-control", placeholder = "Enter Your Message",rows="4" })
+                                        @Html.ValidationMessageFor(model => model.C_Message, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <!-- Form actions -->
+                                <div class="form-group">
+                                    <div class="col-md-12 text-right">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">Submit</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    </body>
+</html>
+
+
+
+
+
+@Html.Raw(TempData["msg"])

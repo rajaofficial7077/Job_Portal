@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Job_PortalModelStoreContainer" CdmEntityContainer="Job_PortalEntities">
+    <EntitySetMapping Name="Admins">
+      <EntityTypeMapping TypeName="Job_PortalModel.Admin">
+        <MappingFragment StoreEntitySet="Admin">
+          <ScalarProperty Name="A_id" ColumnName="A_id" />
+          <ScalarProperty Name="A_Name" ColumnName="A_Name" />
+          <ScalarProperty Name="A_Contact" ColumnName="A_Contact" />
+          <ScalarProperty Name="A_Mail" ColumnName="A_Mail" />
+          <ScalarProperty Name="A_Gender" ColumnName="A_Gender" />
+          <ScalarProperty Name="A_Username" ColumnName="A_Username" />
+          <ScalarProperty Name="A_Password" ColumnName="A_Password" />
+          <ScalarProperty Name="A_Proof" ColumnName="A_Proof" />
+          <ScalarProperty Name="A_Created" ColumnName="A_Created" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="JobDetails">
+      <EntityTypeMapping TypeName="Job_PortalModel.JobDetail">
+        <MappingFragment StoreEntitySet="JobDetails">
+          <ScalarProperty Name="J_Id" ColumnName="J_Id" />
+          <ScalarProperty Name="A_id" ColumnName="A_id" />
+          <ScalarProperty Name="J_Logo" ColumnName="J_Logo" />
+          <ScalarProperty Name="J_Title" ColumnName="J_Title" />
+          <ScalarProperty Name="J_CompanyName" ColumnName="J_CompanyName" />
+          <ScalarProperty Name="J_Type" ColumnName="J_Type" />
+          <ScalarProperty Name="J_Location" ColumnName="J_Location" />
+          <ScalarProperty Name="J_Salary" ColumnName="J_Salary" />
+          <ScalarProperty Name="J_Experience" ColumnName="J_Experience" />
+          <ScalarProperty Name="J_StartDate" ColumnName="J_StartDate" />
+          <ScalarProperty Name="J_EndDate" ColumnName="J_EndDate" />
+          <ScalarProperty Name="J_Contact" ColumnName="J_Contact" />
+          <ScalarProperty Name="J_Discription" ColumnName="J_Discription" />
+          <ScalarProperty Name="J_Created" ColumnName="J_Created" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserRegisters">
+      <EntityTypeMapping TypeName="Job_PortalModel.UserRegister">
+        <MappingFragment StoreEntitySet="UserRegister">
+          <ScalarProperty Name="U_id" ColumnName="U_id" />
+          <ScalarProperty Name="U_Name" ColumnName="U_Name" />
+          <ScalarProperty Name="U_Mobile" ColumnName="U_Mobile" />
+          <ScalarProperty Name="U_Mail" ColumnName="U_Mail" />
+          <ScalarProperty Name="U_Gender" ColumnName="U_Gender" />
+          <ScalarProperty Name="U_Password" ColumnName="U_Password" />
+          <ScalarProperty Name="U_AddressProof" ColumnName="U_AddressProof" />
+          <ScalarProperty Name="U_Created" ColumnName="U_Created" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Contact_Us">
+      <EntityTypeMapping TypeName="Job_PortalModel.Contact_Us">
+        <MappingFragment StoreEntitySet="Contact_Us">
+          <ScalarProperty Name="C_Create" ColumnName="C_Create" />
+          <ScalarProperty Name="C_Message" ColumnName="C_Message" />
+          <ScalarProperty Name="C_Aadress" ColumnName="C_Aadress" />
+          <ScalarProperty Name="C_Contact" ColumnName="C_Contact" />
+          <ScalarProperty Name="C_Email" ColumnName="C_Email" />
+          <ScalarProperty Name="C_Name" ColumnName="C_Name" />
+          <ScalarProperty Name="C_Id" ColumnName="C_Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Apply_Job">
+      <EntityTypeMapping TypeName="Job_PortalModel.Apply_Job">
+        <MappingFragment StoreEntitySet="Apply_Job">
+          <ScalarProperty Name="J_Id" ColumnName="J_Id" />
+          <ScalarProperty Name="A_Status" ColumnName="A_Status" />
+          <ScalarProperty Name="A_Check" ColumnName="A_Check" />
+          <ScalarProperty Name="A_Create" ColumnName="A_Create" />
+          <ScalarProperty Name="A_Resume" ColumnName="A_Resume" />
+          <ScalarProperty Name="A_ProfilePhoto" ColumnName="A_ProfilePhoto" />
+          <ScalarProperty Name="A_WorkExperience" ColumnName="A_WorkExperience" />
+          <ScalarProperty Name="A_TechnicalSkill" ColumnName="A_TechnicalSkill" />
+          <ScalarProperty Name="A_MarkSheet" ColumnName="A_MarkSheet" />
+          <ScalarProperty Name="A_ObtainMark" ColumnName="A_ObtainMark" />
+          <ScalarProperty Name="A_TotalMark" ColumnName="A_TotalMark" />
+          <ScalarProperty Name="A_Passing" ColumnName="A_Passing" />
+          <ScalarProperty Name="A_CollegeUniversity" ColumnName="A_CollegeUniversity" />
+          <ScalarProperty Name="A_Qualification" ColumnName="A_Qualification" />
+          <ScalarProperty Name="A_Aadress" ColumnName="A_Aadress" />
+          <ScalarProperty Name="A_Dist" ColumnName="A_Dist" />
+          <ScalarProperty Name="A_State" ColumnName="A_State" />
+          <ScalarProperty Name="A_Country" ColumnName="A_Country" />
+          <ScalarProperty Name="A_Phone" ColumnName="A_Phone" />
+          <ScalarProperty Name="A_Email" ColumnName="A_Email" />
+          <ScalarProperty Name="A_Dob" ColumnName="A_Dob" />
+          <ScalarProperty Name="A_Gender" ColumnName="A_Gender" />
+          <ScalarProperty Name="A_Name" ColumnName="A_Name" />
+          <ScalarProperty Name="U_id" ColumnName="U_id" />
+          <ScalarProperty Name="A_Id" ColumnName="A_Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="InterviewSchedules">
+      <EntityTypeMapping TypeName="Job_PortalModel.InterviewSchedule">
+        <MappingFragment StoreEntitySet="InterviewSchedule">
+          <ScalarProperty Name="i_Address" ColumnName="i_Address" />
+          <ScalarProperty Name="i_Mode" ColumnName="i_Mode" />
+          <ScalarProperty Name="i_Date" ColumnName="i_Date" />
+          <ScalarProperty Name="U_id" ColumnName="U_id" />
+          <ScalarProperty Name="J_Id" ColumnName="J_Id" />
+          <ScalarProperty Name="i_Id" ColumnName="i_Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

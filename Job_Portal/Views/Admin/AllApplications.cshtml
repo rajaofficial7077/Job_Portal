@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Job_Portal.Models.Apply_Job>
+
+<h2>All Job Applications</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Applicant</th>
+            <th>Job Title</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Date Applied</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var app in Model)
+        {
+            <tr>
+                <td>@(app.UserRegister != null ? app.UserRegister.U_Name : app.A_Name)</td>
+                <td>@(app.JobDetail != null ? app.JobDetail.J_Title : "N/A")</td>
+                <td>@app.A_Email</td>
+                <td>@app.A_Status</td>
+                <td>@(app.A_Create?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                <td>
+                    @if (app.A_Status == "Pending")
+                    {
+                        @Html.ActionLink("Accept", "AcceptApplication", new { id = app.A_Id }, new { @class = "btn btn-success btn-sm" })
+                        @Html.Raw(" ")
+                        @Html.ActionLink("Reject", "RejectApplication", new { id = app.A_Id }, new { @class = "btn btn-danger btn-sm" })
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+
+                </td>
+            </tr>
+            
+        }
+    </tbody>
+</table>
